@@ -79,6 +79,13 @@ test("Verify file selection using file chooser event", async ({ page }) => {
 
     // Register event wait
 
-    
+    const fileChooserPromise = page.waitForEvent("filechooser");
+    await uploadButton.click();
+    const fileChooser = await fileChooserPromise;
+    await fileChooser.setFiles("test-data/Sample.txt");
+
+     const fileInput = page.locator("#uploadFile");
+     const fileName = await fileInput.evaluate(element =>element.files[0].name);
+     await expect(fileName).toBe("Sample.txt");
 
 });
